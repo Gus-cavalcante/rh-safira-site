@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RH Safira</title>
+    <style>
+      html {
+        scroll-behavior: smooth;
+      }
+      body {
+        font-family: Arial, sans-serif;
+        background-color: #f4f6fb;
+        color: #1a2b4c;
+        padding: 40px;
+      }
+      h1 {
+        color: #0b3d91;
+      }
+      a {
+        color: #0b3d91;
+        font-weight: bold;
+      }
+      button {
+        background-color: #0b3d91;
+        color: white;
+        border: none;
+        padding: 12px 24px;
+        border-radius: 8px;
+        font-size: 16px;
+      }
+      input, select {
+        width: 100%;
+        max-width: 400px;
+        padding: 10px;
+        border: 1px solid #b8c2d9;
+        border-radius: 8px;
+        font-size: 16px;
+      }
+      .topo {
+        background-image: linear-gradient(rgba(11, 61, 145, 0.6), rgba(11, 61, 145, 0.6)), url("fundo.jpg");
+        background-size: cover;
+        background-position: center;
+        color: white;
+        padding: 80px 40px;
+        border-radius: 12px;
+      }
+      .topo h1 {
+        color: white;
+      }
+      .menu {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 20px;
+        margin-bottom: 24px;
+      }
+      .menu a {
+        text-decoration: none;
+        font-weight: bold;
+      }
+      section {
+        margin: 48px 0;
+      }
+      @media (max-width: 600px) {
+        body {
+          padding: 16px;
+        }
+        .topo {
+          padding: 40px 20px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+
+    <nav class="menu">
+      <a href="#inicio">Início</a>
+      <a href="#sobre">Sobre nós</a>
+      <a href="#vagas">Vagas</a>
+      <a href="#cadastro">Cadastro</a>
+      <a href="#contato">Contato</a>
+    </nav>
+
+    <div class="topo" id="inicio">
+      <h1>Bem-vindo ao RH Safira</h1>
+      <p>Conectamos pessoas a novas oportunidades.</p>
+    </div>
+
+    <section id="sobre">
+      <h2>Sobre nós</h2>
+      <p>
+
+A RH Safira é uma empresa homologada pela MBRF, especializada no recrutamento e encaminhamento de candidatos de Manaus – AM para oportunidades de emprego nas unidades da MBRF em diversas regiões do Brasil.
+
+Nosso compromisso é conectar pessoas ao mercado de trabalho, proporcionando oportunidades de crescimento profissional e a possibilidade de construir uma nova história por meio do emprego.
+
+Atuamos com responsabilidade, transparência e dedicação em cada etapa do processo seletivo, oferecendo suporte aos candidatos desde o recrutamento até o encaminhamento para as unidades contratantes.
+
+RH Safira – Aproximando talentos de oportunidades e transformando vidas por meio do trabalho!</p>
+    </section>
+
+    <section id="vagas">
+      <h2>Vagas abertas</h2>
+      <ul>
+        <li>Auxiliar de produção - Lucas do Rio Verde (MT)</li>
+        <li>Agropecuária - Lucas do Rio Verde (MT)</li>
+      </ul>
+    </section>
+
+    <section id="cadastro">
+      <h2>Cadastre-se</h2>
+
+      <p>
+        <label>Nome:<br>
+        <input type="text" id="name" placeholder="Seu nome completo"></label>
+      </p>
+
+      <p>
+        <label>Telefone:<br>
+        <input type="text" id="telefone" placeholder="(92) 99999-9999"></label>
+      </p>
+
+      <p>
+        <label>E-mail:<br>
+        <input type="text" id="email" placeholder="seu@email.com"></label>
+      </p>
+
+      <p>
+        <label>Vaga de interesse:<br>
+        <select id="vaga">
+          <option>Auxiliar de produção</option>
+          <option>Agropecuária</option>
+        </select></label>
+      </p>
+
+      <button onclick="enviarCadastro()">Enviar pelo WhatsApp</button>
+    </section>
+
+    <section id="contato">
+      <h2>Contato</h2>
+      <a href="https://wa.me/559293727697">Falar no WhatsApp</a>
+    </section>
+
+    <script>
+      function enviarCadastro() {
+        var nome = document.getElementById("name").value;
+        var telefone = document.getElementById("telefone").value;
+        var email = document.getElementById("email").value;
+        var vaga = document.getElementById("vaga").value;
+
+        if (!nome || !telefone || !email || !vaga) {
+          alert("Por favor, preencha todos os campos antes de enviar.");
+          return;
+        }
+
+        var mensagem = "Olá, meu nome é " + nome + ".\n" +
+          "Telefone: " + telefone + "\n" +
+          "Email: " + email + "\n" +
+          "Tenho interesse na vaga de: " + vaga;
+
+        var numeroWhatsapp = "559293727697";
+        var urlWhatsapp = "https://wa.me/" + numeroWhatsapp + "?text=" + encodeURIComponent(mensagem);
+
+        window.open(urlWhatsapp, "_blank");
+      }
+    </script>
+
+  </body>
+</html>
