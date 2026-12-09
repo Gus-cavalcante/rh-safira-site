@@ -14,6 +14,11 @@
           return;
         }
 
+                if (!document.getElementById("aceite").checked) {
+          alert("Marque a caixa de concordância para continuar.");
+          return;
+        }
+
         try {
           var resultado = await supabaseClient
             .from("candidatos")

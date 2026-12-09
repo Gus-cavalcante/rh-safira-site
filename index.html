@@ -4,86 +4,32 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>RH Safira</title>
-    <style>
-      html {
-        scroll-behavior: smooth;
-      }
-      body {
-        font-family: Arial, sans-serif;
-        background-color: #f4f6fb;
-        color: #1a2b4c;
-        padding: 40px;
-      }
-      h1 {
-        color: #0b3d91;
-      }
-      a {
-        color: #0b3d91;
-        font-weight: bold;
-      }
-      button {
-        background-color: #0b3d91;
-        color: white;
-        border: none;
-        padding: 12px 24px;
-        border-radius: 8px;
-        font-size: 16px;
-      }
-      input, select {
-        width: 100%;
-        max-width: 400px;
-        padding: 10px;
-        border: 1px solid #b8c2d9;
-        border-radius: 8px;
-        font-size: 16px;
-      }
-      .topo {
-        background-image: linear-gradient(rgba(11, 61, 145, 0.6), rgba(11, 61, 145, 0.6)), url("fundo.jpg");
-        background-size: cover;
-        background-position: center;
-        color: white;
-        padding: 80px 40px;
-        border-radius: 12px;
-      }
-      .topo h1 {
-        color: white;
-      }
-      .menu {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 20px;
-        margin-bottom: 24px;
-      }
-      .menu a {
-        text-decoration: none;
-        font-weight: bold;
-      }
-      section {
-        margin: 48px 0;
-      }
-      @media (max-width: 600px) {
-        body {
-          padding: 16px;
-        }
-        .topo {
-          padding: 40px 20px;
-        }
-      }
-    </style>
   </head>
+          <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+      <link rel="stylesheet" href="style.css">
   <body>
 
-    <nav class="menu">
-      <a href="#inicio">Início</a>
-      <a href="#sobre">Sobre nós</a>
-      <a href="#vagas">Vagas</a>
-      <a href="#cadastro">Cadastro</a>
-      <a href="#contato">Contato</a>
-    </nav>
+        <header class="cabecalho">
+      <div class="container barra">
+        <a class="logo" href="#inicio">RH Safira</a>
+        <nav class="menu">
+          <a href="#inicio">Início</a>
+          <a href="#sobre">Sobre nós</a>
+          <a href="#vagas">Vagas</a>
+          <a href="#cadastro">Cadastro</a>
+          <a href="#contato">Contato</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="container">
 
     <div class="topo" id="inicio">
       <h1>Bem-vindo ao RH Safira</h1>
       <p>Conectamos pessoas a novas oportunidades.</p>
+            <a class="botao" href="#vagas">Ver vagas</a>
     </div>
 
     <section id="sobre">
@@ -101,10 +47,18 @@ RH Safira – Aproximando talentos de oportunidades e transformando vidas por me
 
     <section id="vagas">
       <h2>Vagas abertas</h2>
-      <ul>
-        <li>Auxiliar de produção - Lucas do Rio Verde (MT)</li>
-        <li>Agropecuária - Lucas do Rio Verde (MT)</li>
-      </ul>
+            <div class="cards">
+        <div class="card">
+          <h3>Auxiliar de produção</h3>
+          <p>Lucas do Rio Verde (MT)</p>
+          <a class="botao" href="#cadastro">Quero me candidatar</a>
+        </div>
+        <div class="card">
+          <h3>Agropecuária</h3>
+          <p>Lucas do Rio Verde (MT)</p>
+          <a class="botao" href="#cadastro">Quero me candidatar</a>
+        </div>
+      </div>
     </section>
 
     <section id="cadastro">
@@ -132,7 +86,12 @@ RH Safira – Aproximando talentos de oportunidades e transformando vidas por me
           <option>Agropecuária</option>
         </select></label>
       </p>
-
+            <p class="aceite">
+        <label>
+          <input type="checkbox" id="aceite">
+          Concordo que o RH Safira use meu nome, telefone e e-mail para entrar em contato sobre vagas de emprego.
+        </label>
+      </p>
       <button onclick="enviarCadastro()">Enviar pelo WhatsApp</button>
     </section>
 
@@ -143,43 +102,7 @@ RH Safira – Aproximando talentos de oportunidades e transformando vidas por me
 
         <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
-    <script>
-            var supabaseClient = window.supabase.createClient(
-        "https://ectooxhrrlkidbahwfuo.supabase.co",
-        "sb_publishable_UjRxhumgOpwIYZSY1kY_lA_FvYrouiP"
-      );
-
-      async function enviarCadastro() {
-        var nome = document.getElementById("name").value;
-        var telefone = document.getElementById("telefone").value;
-        var email = document.getElementById("email").value;
-        var vaga = document.getElementById("vaga").value;
-
-        if (!nome || !telefone || !email || !vaga) {
-          alert("Por favor, preencha todos os campos antes de enviar.");
-          return;
-        }
-
-        try {
-          var resultado = await supabaseClient
-            .from("candidatos")
-            .insert({ nome: nome, telefone: telefone, email: email, vaga: vaga });
-          if (resultado.error) {
-            console.error("Erro ao salvar:", resultado.error);
-          }
-        } catch (erro) {
-          console.error("Erro de conexão:", erro);
-        }
-
-        var mensagem = "Olá, meu nome é " + nome + ".\n" +
-          "Telefone: " + telefone + "\n" +
-          "Email: " + email + "\n" +
-          "Tenho interesse na vaga de: " + vaga;
-
-        var numeroWhatsapp = "559293727697";
-        window.location.href = "https://wa.me/" + numeroWhatsapp + "?text=" + encodeURIComponent(mensagem);
-      }
-    </script>
-
+       <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="script.js"></script>
   </body>
 </html>
