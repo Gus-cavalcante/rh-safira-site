@@ -97,7 +97,7 @@ img{
 header{
   position: fixed;
   width: 100%;
-  Z-index: 5;
+  z-index: 5;
   background-color: var(--primary-color);
 }
 
@@ -112,7 +112,7 @@ header .navbar{
   color: var(--creme);
   font-size: var(--font-size-xl);
   font-weight: var(--font-weight-semi-bold);
-  font-family: "Libre Baskerville", serif;
+  font-family: "urbanist", serif;
 }
 
 .navbar .nav-menu{
@@ -231,8 +231,8 @@ header .navbar{
   border-radius: var(--border-radius-circle);
 }
 
-.about-section .about-details .title{
-  padding: 0;
+.about-section .about-details .section-title{
+  padding: 0 0 24px;
 }
 
 .about-section .about-details{
@@ -361,6 +361,27 @@ header .navbar{
   background: var(--azul-claro);
 }
 
+/*vagas clicáveis dentro do cartão da cidade*/
+.oportunidades .vagas li a{
+  display: block;
+  margin: -6px -14px;
+  padding: 6px 14px;
+  color: inherit;
+  border-radius: var(--border-radius-m);
+  transition: 0.3s ease;
+}
+
+.oportunidades .vagas li a:hover{
+  color: var(--creme);
+  background: var(--primary-color);
+}
+
+.oportunidades .dica-vagas{
+  margin-bottom: 10px;
+  color: var(--light-grey);
+  font-size: var(--font-size-s);
+}
+
 /*estilo da seção cadastro*/
 .cadastro-section{
   padding: 60px 0 120px;
@@ -460,6 +481,12 @@ header .navbar{
   text-align: center;
   font-weight: var(--font-weight-semi-bold);
   color: var(--primary-color);
+}
+
+/*dica abaixo de um campo do formulário*/
+.formulario .dica-campo{
+  color: var(--light-grey);
+  font-size: var(--font-size-s);
 }
 
 /*estilo da seção atendimento online*/
@@ -663,7 +690,7 @@ a.contato-card:hover{
     height: 100%;
     width: 100%;
     backdrop-filter: blur(5px);
-    background: rgba(0, 0, 0, 0,2);
+    background: rgba(0, 0, 0, 0.2);
   }
 
   .navbar :where(#menu-close-button, #menu-open-button) {
@@ -682,7 +709,6 @@ a.contato-card:hover{
   }
 
   .navbar .nav-menu{
-    display: block;
     position: fixed;
     right: -300px;
     top: 0;

@@ -180,6 +180,13 @@ function textoAceite(valor) {
   return "";
 }
 
+function formatarCpf(valor) {
+  const texto = String(valor ?? "");
+  const digitos = texto.replace(/\D/g, "");
+  if (digitos.length !== 11) return texto;
+  return digitos.slice(0, 3) + "." + digitos.slice(3, 6) + "." + digitos.slice(6, 9) + "-" + digitos.slice(9);
+}
+
 async function carregarCandidatos() {
   mostrarMensagem(contagemCandidatos, "Carregando...");
 
@@ -202,8 +209,10 @@ async function carregarCandidatos() {
     linha.append(
       criarCelula(formatarData(candidato.criado_em)),
       criarCelula(candidato.nome),
+      criarCelula(formatarCpf(candidato.cpf)),
       criarCelula(candidato.telefone),
       criarCelula(candidato.email),
+      criarCelula(candidato.cidade),
       criarCelula(candidato.vaga),
       criarCelula(textoAceite(candidato.aceitou))
     );
@@ -260,9 +269,9 @@ function exportarCsv() {
     return;
   }
 
-  const cabecalho = ["Data", "Nome", "Telefone", "E-mail", "Vaga", "Aceite"];
+  const cabecalho = ["Data", "Nome", "CPF", "Telefone", "E-mail", "Cidade", "Vaga", "Aceite"];
   const linhas = candidatosCarregados.map((c) =>
-    [formatarData(c.criado_em), c.nome, c.telefone, c.email, c.vaga, textoAceite(c.aceitou)]
+    [formatarData(c.criado_em), c.nome, formatarCpf(c.cpf), c.telefone, c.email, c.cidade, c.vaga, textoAceite(c.aceitou)]
       .map(celulaCsv)
       .join(",")
   );
@@ -385,7 +394,7 @@ campoCidadeFoto.addEventListener("change", () => {
 async function carregarCidades() {
   const { data, error } = await supabaseClient
     .from("cidades")
-    .select("*, vagas(id, titulo, ativa)")
+    .select("*, vagas(*)")
     .order("ordem", { ascending: true })
     .order("nome", { ascending: true })
     .order("id", { referencedTable: "vagas", ascending: true });
@@ -441,6 +450,7 @@ async function carregarCidades() {
 
 // --- Formulário da cidade ---
 function abrirFormularioCidade(cidade) {
+  fecharFormularioVaga();
   cidadeEmEdicao = cidade;
   formCidade.reset();
   campoCidadeFoto.value = "";
@@ -468,6 +478,7 @@ function abrirFormularioCidade(cidade) {
 }
 
 function fecharFormularioCidade() {
+  fecharFormularioVaga();
   cidadeEmEdicao = null;
   formCidade.hidden = true;
   blocoVagas.hidden = true;
@@ -587,7 +598,9 @@ function desenharVagas() {
     caixa.addEventListener("change", () => alterarVaga(vaga.id, caixa.checked));
 
     const titulo = document.createElement("span");
-    titulo.textContent = vaga.titulo;
+    const temDetalhes = [vaga.descricao, vaga.requisitos, vaga.beneficios, vaga.informacoes]
+      .some((texto) => texto && texto.trim());
+    titulo.textContent = vaga.titulo + (temDetalhes ? "" : " (sem detalhes)");
 
     const botaoApagar = document.createElement("button");
     botaoApagar.type = "button";
@@ -595,7 +608,20 @@ function desenharVagas() {
     botaoApagar.textContent = "Apagar";
     botaoApagar.addEventListener("click", () => apagarVaga(vaga));
 
-    item.append(caixa, titulo, botaoApagar);
+    const botaoDetalhes = document.createElement("button");
+    botaoDetalhes.type = "button";
+    botaoDetalhes.className = "botao-mini";
+    botaoDetalhes.textContent = "Detalhes";
+    botaoDetalhes.addEventListener("click", () => abrirFormularioVaga(vaga));
+
+    const linkPagina = document.createElement("a");
+    linkPagina.className = "link-mini";
+    linkPagina.href = "vaga.html?id=" + vaga.id;
+    linkPagina.target = "_blank";
+    linkPagina.rel = "noopener";
+    linkPagina.textContent = "Ver página";
+
+    item.append(caixa, titulo, linkPagina, botaoDetalhes, botaoApagar);
     listaAdminVagas.append(item);
   });
 }
@@ -659,8 +685,85 @@ async function apagarVaga(vaga) {
     return;
   }
 
+  if (vagaEmEdicao && vagaEmEdicao.id === vaga.id) {
+    fecharFormularioVaga();
+  }
+
   await atualizarVagasNaTela();
 }
+
+// --- Detalhes da vaga ---
+const formVaga = document.querySelector("#form-vaga");
+const tituloFormVaga = document.querySelector("#titulo-form-vaga");
+const campoVagaTitulo = document.querySelector("#vaga-titulo-edit");
+const campoVagaDescricao = document.querySelector("#vaga-descricao");
+const campoVagaRequisitos = document.querySelector("#vaga-requisitos");
+const campoVagaBeneficios = document.querySelector("#vaga-beneficios");
+const campoVagaInformacoes = document.querySelector("#vaga-informacoes");
+const campoVagaAtiva = document.querySelector("#vaga-ativa");
+const botaoSalvarVaga = document.querySelector("#botao-salvar-vaga");
+const botaoFecharVaga = document.querySelector("#botao-fechar-vaga");
+const mensagemFormVaga = document.querySelector("#mensagem-form-vaga");
+
+let vagaEmEdicao = null;
+
+function abrirFormularioVaga(vaga) {
+  vagaEmEdicao = vaga;
+  tituloFormVaga.textContent = "Detalhes da vaga: " + vaga.titulo;
+  campoVagaTitulo.value = vaga.titulo || "";
+  campoVagaDescricao.value = vaga.descricao || "";
+  campoVagaRequisitos.value = vaga.requisitos || "";
+  campoVagaBeneficios.value = vaga.beneficios || "";
+  campoVagaInformacoes.value = vaga.informacoes || "";
+  campoVagaAtiva.checked = vaga.ativa;
+  mostrarMensagem(mensagemFormVaga, "");
+  formVaga.hidden = false;
+  formVaga.scrollIntoView({ behavior: "smooth", block: "nearest" });
+}
+
+function fecharFormularioVaga() {
+  vagaEmEdicao = null;
+  formVaga.hidden = true;
+}
+
+botaoFecharVaga.addEventListener("click", fecharFormularioVaga);
+
+formVaga.addEventListener("submit", async (evento) => {
+  evento.preventDefault();
+  if (!vagaEmEdicao) return;
+
+  botaoSalvarVaga.disabled = true;
+  mostrarMensagem(mensagemFormVaga, "Salvando...");
+
+  const { data, error } = await supabaseClient
+    .from("vagas")
+    .update({
+      titulo: campoVagaTitulo.value.trim(),
+      descricao: campoVagaDescricao.value.trim(),
+      requisitos: campoVagaRequisitos.value.trim(),
+      beneficios: campoVagaBeneficios.value.trim(),
+      informacoes: campoVagaInformacoes.value.trim(),
+      ativa: campoVagaAtiva.checked
+    })
+    .eq("id", vagaEmEdicao.id)
+    .select();
+
+  botaoSalvarVaga.disabled = false;
+
+  if (error || !data || data.length === 0) {
+    console.error("Erro ao salvar a vaga:", error);
+    mostrarMensagem(mensagemFormVaga, "Não foi possível salvar. Confira os dados e se você é administrador.", true);
+    return;
+  }
+
+  const idAtual = vagaEmEdicao.id;
+  await atualizarVagasNaTela();
+  vagaEmEdicao = cidadeEmEdicao.vagas.find((v) => v.id === idAtual) || null;
+  if (vagaEmEdicao) {
+    tituloFormVaga.textContent = "Detalhes da vaga: " + vagaEmEdicao.titulo;
+  }
+  mostrarMensagem(mensagemFormVaga, "Detalhes salvos! A página da vaga já mostra a versão nova.");
+});
 
 // ---- Ouvidoria ----
 const listaOuvidoria = document.querySelector("#lista-ouvidoria");

@@ -1,45 +1,130 @@
+// ---- Configurações do site (mude aqui, num lugar só) ----
+const WHATSAPP_NUMERO = "559291719671";
+const SUPABASE_URL = "https://ectooxhrrlkidbahwfuo.supabase.co";
+const SUPABASE_CHAVE = "sb_publishable_UjRxhumgOpwIYZSY1kY_lA_FvYrouiP";
+
+// ---- Menu do celular ----
 const menuOpenButton = document.querySelector("#menu-open-button");
 const menuCloseButton = document.querySelector("#menu-close-button");
 
-menuOpenButton.addEventListener("click", () =>{
+menuOpenButton.addEventListener("click", () => {
   //visibilidade menu mobile
   document.body.classList.toggle("show-mobile-menu");
 });
 
 //Fechar o menu quando apertar no X
-menuCloseButton.addEventListener("click", ()=> menuOpenButton.click());
+menuCloseButton.addEventListener("click", () => menuOpenButton.click());
 
 //Fechar o menu quando clicar em um link
 document.querySelectorAll(".nav-link").forEach((link) => {
   link.addEventListener("click", () => document.body.classList.remove("show-mobile-menu"));
 });
 
-// ---- Cadastro ----
+// ---- Conexão com o Supabase ----
 const supabaseClient = window.supabase.createClient(
-  "https://ectooxhrrlkidbahwfuo.supabase.co",
-  "sb_publishable_UjRxhumgOpwIYZSY1kY_lA_FvYrouiP",
+  SUPABASE_URL,
+  SUPABASE_CHAVE,
   { auth: { persistSession: false } }
 );
 
+// ---- Cadastro ----
 const formCadastro = document.querySelector("#form-cadastro");
 const mensagemForm = document.querySelector("#mensagem-form");
 const botaoEnviar = document.querySelector("#botao-enviar");
+const campoCpf = document.querySelector("#cpf");
+const seletorCidade = document.querySelector("#cidade");
+const seletorVaga = document.querySelector("#vaga");
+
+let cidadesDisponiveis = [];
+
+function apenasDigitos(texto) {
+  return texto.replace(/\D/g, "");
+}
+
+// Coloca os pontos e o traço do CPF enquanto a pessoa digita
+function formatarCpf(texto) {
+  const digitos = apenasDigitos(texto).slice(0, 11);
+  if (digitos.length > 9) {
+    return digitos.slice(0, 3) + "." + digitos.slice(3, 6) + "." + digitos.slice(6, 9) + "-" + digitos.slice(9);
+  }
+  if (digitos.length > 6) {
+    return digitos.slice(0, 3) + "." + digitos.slice(3, 6) + "." + digitos.slice(6);
+  }
+  if (digitos.length > 3) {
+    return digitos.slice(0, 3) + "." + digitos.slice(3);
+  }
+  return digitos;
+}
+
+// Confere se o CPF é válido (dígitos verificadores)
+function cpfValido(texto) {
+  const digitos = apenasDigitos(texto);
+
+  if (digitos.length !== 11 || /^(\d)\1{10}$/.test(digitos)) {
+    return false;
+  }
+
+  for (let tamanho = 9; tamanho < 11; tamanho++) {
+    let soma = 0;
+    for (let i = 0; i < tamanho; i++) {
+      soma += Number(digitos[i]) * (tamanho + 1 - i);
+    }
+    const digito = ((soma * 10) % 11) % 10;
+    if (digito !== Number(digitos[tamanho])) {
+      return false;
+    }
+  }
+
+  return true;
+}
+
+campoCpf.addEventListener("input", () => {
+  campoCpf.value = formatarCpf(campoCpf.value);
+});
+
+// Preenche as vagas de acordo com a cidade escolhida
+function preencherVagas() {
+  seletorVaga.replaceChildren();
+
+  const cidade = cidadesDisponiveis.find((c) => String(c.id) === seletorCidade.value);
+
+  if (!cidade) {
+    seletorVaga.append(new Option("Escolha uma cidade primeiro", ""));
+    seletorVaga.disabled = true;
+    return;
+  }
+
+  seletorVaga.append(new Option("Escolha uma vaga", ""));
+  cidade.vagas.forEach((vaga) => seletorVaga.append(new Option(vaga.titulo, vaga.titulo)));
+  seletorVaga.disabled = false;
+}
+
+seletorCidade.addEventListener("change", preencherVagas);
 
 formCadastro.addEventListener("submit", async (evento) => {
   evento.preventDefault();
 
   const nome = document.querySelector("#nome").value.trim();
   const telefone = document.querySelector("#telefone").value.trim();
+  const cpf = apenasDigitos(campoCpf.value);
   const email = document.querySelector("#email").value.trim();
-  const vaga = document.querySelector("#vaga").value;
+  const cidade = seletorCidade.selectedOptions[0].textContent;
+  const vaga = seletorVaga.value;
 
+  if (!cpfValido(cpf)) {
+    mensagemForm.textContent = "CPF inválido. Confira os números e tente de novo.";
+    campoCpf.focus();
+    return;
+  }
+
+  mensagemForm.textContent = "";
   botaoEnviar.disabled = true;
   botaoEnviar.textContent = "Enviando...";
 
   try {
     const resultado = await supabaseClient
       .from("candidatos")
-      .insert({ nome, telefone, email, CPF, cidade, vaga, aceitou:true });
+      .insert({ nome, telefone, email, cpf, cidade, vaga, aceitou: true });
     if (resultado.error) {
       console.error("Erro ao salvar:", resultado.error);
     }
@@ -47,13 +132,14 @@ formCadastro.addEventListener("submit", async (evento) => {
     console.error("Erro de conexão:", erro);
   }
 
+  // O CPF não vai na mensagem do WhatsApp, só fica guardado no cadastro
   const mensagem = "Olá, meu nome é " + nome + ".\n" +
     "Telefone: " + telefone + "\n" +
-    "Email: " + email + "\n" +
-    "Tenho interesse na vaga de: " + vaga;
+    "E-mail: " + email + "\n" +
+    "Tenho interesse na vaga de " + vaga + " em " + cidade + ".";
 
   mensagemForm.textContent = "Cadastro enviado! Falta só tocar em enviar no WhatsApp.";
-  window.location.href = "https://wa.me/559291719671?text=" + encodeURIComponent(mensagem);
+  window.location.href = "https://wa.me/" + WHATSAPP_NUMERO + "?text=" + encodeURIComponent(mensagem);
 
   setTimeout(() => {
     botaoEnviar.disabled = false;
@@ -147,7 +233,10 @@ function criarCartaoCidade(cidade) {
   listaVagas.className = "vagas";
   cidade.vagas.forEach((vaga) => {
     const item = document.createElement("li");
-    item.textContent = vaga.titulo;
+    const link = document.createElement("a");
+    link.href = "vaga.html?id=" + vaga.id;
+    link.textContent = vaga.titulo;
+    item.append(link);
     listaVagas.append(item);
   });
 
@@ -155,16 +244,39 @@ function criarCartaoCidade(cidade) {
   botao.className = "botao-card";
   botao.href = "#cadastro";
   botao.textContent = "Quero me candidatar";
+  // Já deixa a cidade escolhida no formulário de cadastro
+  botao.addEventListener("click", () => {
+    seletorCidade.value = String(cidade.id);
+    preencherVagas();
+  });
 
-  info.append(nome, descricao, subtitulo, listaVagas, botao);
+  const dica = document.createElement("p");
+  dica.className = "dica-vagas";
+  dica.textContent = "Toque em uma vaga para ver os detalhes.";
+
+  info.append(nome, descricao, subtitulo, dica, listaVagas, botao);
   cartao.append(info);
   return cartao;
+}
+
+// Quando a pessoa vem da página de uma vaga (index.html?vaga=ID#cadastro),
+// já deixa a cidade e a vaga escolhidas no formulário
+function selecionarVagaDaUrl() {
+  const idDaVaga = Number(new URLSearchParams(window.location.search).get("vaga"));
+  if (!idDaVaga) return;
+
+  const cidade = cidadesDisponiveis.find((c) => c.vagas.some((v) => v.id === idDaVaga));
+  if (!cidade) return;
+
+  seletorCidade.value = String(cidade.id);
+  preencherVagas();
+  seletorVaga.value = cidade.vagas.find((v) => v.id === idDaVaga).titulo;
+  document.querySelector("#cadastro").scrollIntoView();
 }
 
 async function carregarOportunidades() {
   const lista = document.querySelector("#lista-oportunidade");
   const aviso = document.querySelector("#oportunidades-aviso");
-  const seletorVaga = document.querySelector("#vaga");
 
   try {
     const { data, error } = await supabaseClient
@@ -184,28 +296,26 @@ async function carregarOportunidades() {
     if (data.length === 0) {
       aviso.textContent = "No momento não há vagas abertas. Volte em breve ou fale com a gente pelo WhatsApp.";
       aviso.hidden = false;
+      seletorCidade.replaceChildren(new Option("Nenhuma vaga aberta no momento", ""));
       return;
     }
 
     aviso.hidden = true;
     data.forEach((cidade) => lista.append(criarCartaoCidade(cidade)));
 
-    // Preenche a lista de vagas do formulário de cadastro
-    const opcoes = [];
-    data.forEach((cidade) => {
-      cidade.vagas.forEach((vaga) => {
-        opcoes.push(vaga.titulo + " - " + cidade.nome + " (" + cidade.uf + ")");
-      });
+    // Preenche a lista de cidades do formulário (só as que têm vagas)
+    cidadesDisponiveis = data.filter((cidade) => cidade.vagas.length > 0);
+    seletorCidade.replaceChildren(new Option("Escolha uma cidade", ""));
+    cidadesDisponiveis.forEach((cidade) => {
+      seletorCidade.append(new Option(cidade.nome + " (" + cidade.uf + ")", String(cidade.id)));
     });
-
-    if (opcoes.length > 0) {
-      seletorVaga.replaceChildren(new Option("Escolha uma vaga", ""));
-      opcoes.forEach((texto) => seletorVaga.append(new Option(texto, texto)));
-    }
+    preencherVagas();
+    selecionarVagaDaUrl();
   } catch (erro) {
     console.error("Erro ao carregar as oportunidades:", erro);
     aviso.textContent = "Não foi possível carregar as oportunidades agora. Fale com a gente pelo WhatsApp.";
     aviso.hidden = false;
+    seletorCidade.replaceChildren(new Option("Não foi possível carregar as cidades", ""));
   }
 }
 

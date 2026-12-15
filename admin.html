@@ -36,6 +36,7 @@
           <button type="button" class="admin-botao claro" id="botao-sair">Sair</button>
         </div>
 
+        <!-- Atendimento online -->
         <div class="admin-card">
           <h2>Atendimento online</h2>
           <form id="form-atendimento">
@@ -64,6 +65,7 @@
           </form>
         </div>
 
+        <!-- Oportunidades -->
         <div class="admin-card">
           <h2>Oportunidades</h2>
           <div class="admin-acoes">
@@ -116,34 +118,45 @@
               <button type="button" class="admin-botao" id="botao-adicionar-vaga">Adicionar vaga</button>
             </div>
             <p class="mensagem" id="mensagem-vagas"></p>
-          </div>
-        </div>
-        
-        <div class="admin-card">
-          <h2>Candidatos</h2>
-          <div class="admin-acoes">
-            <button type="button" class="admin-botao claro" id="botao-atualizar">Atualizar lista</button>
-            <button type="button" class="admin-botao" id="botao-csv">Exportar CSV</button>
-          </div>
-          <p class="mensagem" id="contagem-candidatos"></p>
-          <div class="tabela-wrapper">
-            <table class="tabela-candidatos">
-              <thead>
-                <tr>
-                  <th>Data</th>
-                  <th>Nome</th>
-                  <th>Telefone</th>
-                  <th>E-mail</th>
-                  <th>Vaga</th>
-                  <th>Aceite</th>
-                  <th></th>
-                </tr>
-              </thead>
-              <tbody id="lista-candidatos"></tbody>
-            </table>
+
+            <form class="form-vaga" id="form-vaga" hidden>
+              <h3 id="titulo-form-vaga">Detalhes da vaga</h3>
+
+              <div class="campo">
+                <label for="vaga-titulo-edit">Nome da vaga</label>
+                <input type="text" id="vaga-titulo-edit" maxlength="120" required>
+              </div>
+              <div class="campo">
+                <label for="vaga-descricao">Sobre a vaga</label>
+                <textarea id="vaga-descricao" rows="5" maxlength="5000"></textarea>
+              </div>
+              <div class="campo">
+                <label for="vaga-requisitos">Requisitos</label>
+                <textarea id="vaga-requisitos" rows="5" maxlength="5000"></textarea>
+              </div>
+              <div class="campo">
+                <label for="vaga-beneficios">Benefícios</label>
+                <textarea id="vaga-beneficios" rows="5" maxlength="5000"></textarea>
+              </div>
+              <div class="campo">
+                <label for="vaga-informacoes">Informações importantes (documentos, como funciona o processo)</label>
+                <textarea id="vaga-informacoes" rows="5" maxlength="5000"></textarea>
+              </div>
+              <div class="campo-check">
+                <input type="checkbox" id="vaga-ativa" checked>
+                <label for="vaga-ativa">Vaga ativa (aparece no site)</label>
+              </div>
+
+              <div class="admin-acoes">
+                <button type="submit" class="admin-botao" id="botao-salvar-vaga">Salvar detalhes</button>
+                <button type="button" class="admin-botao claro" id="botao-fechar-vaga">Fechar</button>
+              </div>
+              <p class="mensagem" id="mensagem-form-vaga"></p>
+            </form>
           </div>
         </div>
 
+        <!-- Ouvidoria -->
         <div class="admin-card">
           <h2>Ouvidoria</h2>
           <div class="admin-acoes">
@@ -157,6 +170,34 @@
           </div>
           <p class="mensagem" id="contagem-ouvidoria"></p>
           <ul class="lista-ouvidoria" id="lista-ouvidoria"></ul>
+        </div>
+
+        <!-- Candidatos -->
+        <div class="admin-card">
+          <h2>Candidatos</h2>
+          <div class="admin-acoes">
+            <button type="button" class="admin-botao claro" id="botao-atualizar">Atualizar lista</button>
+            <button type="button" class="admin-botao" id="botao-csv">Exportar CSV</button>
+          </div>
+          <p class="mensagem" id="contagem-candidatos"></p>
+          <div class="tabela-wrapper">
+            <table class="tabela-candidatos">
+              <thead>
+                <tr>
+                  <th>Data</th>
+                  <th>Nome</th>
+                  <th>CPF</th>
+                  <th>Telefone</th>
+                  <th>E-mail</th>
+                  <th>Cidade</th>
+                  <th>Vaga</th>
+                  <th>Aceite</th>
+                  <th></th>
+                </tr>
+              </thead>
+              <tbody id="lista-candidatos"></tbody>
+            </table>
+          </div>
         </div>
       </section>
 

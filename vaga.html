@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vaga — RH Safira</title>
+    <link rel="icon" type="image/png" href="img/safira-logo.png">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/vaga.css">
+  </head>
+  <body>
+    <header>
+      <nav class="navbar section-content">
+        <a href="index.html" class="nav-logo">
+          <h2 class="logo-text">Safira 💎</h2>
+        </a>
+        <a href="index.html#oportunidades" class="voltar">← Voltar às oportunidades</a>
+      </nav>
+    </header>
+
+    <main class="vaga-pagina">
+      <div class="section-content vaga-conteudo">
+
+        <p id="vaga-carregando">Carregando a vaga...</p>
+
+        <div id="vaga-nao-encontrada" hidden>
+          <h1>Vaga não encontrada</h1>
+          <p>Essa vaga não está mais disponível ou o endereço está incorreto.</p>
+          <div class="vaga-acoes">
+            <a class="botao-vaga" href="index.html#oportunidades">Ver vagas abertas</a>
+          </div>
+        </div>
+
+        <article id="vaga-conteudo" hidden>
+          <img class="vaga-foto" id="vaga-foto" alt="" hidden>
+          <p class="vaga-local" id="vaga-local"></p>
+          <h1 id="vaga-titulo"></h1>
+
+          <section class="vaga-bloco" id="bloco-descricao" hidden>
+            <h2>Sobre a vaga</h2>
+            <p id="texto-descricao"></p>
+          </section>
+
+          <section class="vaga-bloco" id="bloco-requisitos" hidden>
+            <h2>Requisitos</h2>
+            <p id="texto-requisitos"></p>
+          </section>
+
+          <section class="vaga-bloco" id="bloco-beneficios" hidden>
+            <h2>Benefícios</h2>
+            <p id="texto-beneficios"></p>
+          </section>
+
+          <section class="vaga-bloco" id="bloco-informacoes" hidden>
+            <h2>Informações importantes</h2>
+            <p id="texto-informacoes"></p>
+          </section>
+
+          <p class="vaga-vazia" id="vaga-vazia" hidden>
+            Os detalhes desta vaga serão publicados em breve. Fale com a gente pelo WhatsApp para saber mais.
+          </p>
+
+          <div class="vaga-acoes">
+            <a class="botao-vaga" id="vaga-candidatar" href="index.html#cadastro">Quero me candidatar</a>
+            <a class="botao-vaga claro" href="index.html#oportunidades">Ver outras vagas</a>
+          </div>
+        </article>
+
+      </div>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/vaga.js"></script>
+  </body>
+</html>

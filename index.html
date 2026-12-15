@@ -3,7 +3,9 @@
   <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="RH Safira: recrutamento, seleção e encaminhamento de candidatos de Manaus (AM) para vagas nas unidades da MBRF.">
     <title>RH Safira</title>
+    <link rel="icon" type="image/png" href="img/safira-logo.png">
     <!--link font awesome para ícones-->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css">
     <link rel="stylesheet" href="css/style.css">
@@ -12,8 +14,8 @@
     <!--Header / Navbar-->
     <header>
       <nav class="navbar section-content">
-        <a href="#" class="nav-logo">
-          <h2 class="logo-text">Safira 💎 </h2>
+        <a href="#inicio" class="nav-logo">
+          <h2 class="logo-text">SAFIRA 💎 </h2>
         </a>
         <ul class="nav-menu">
           <button id="menu-close-button" class="fas fa-times"></button>
@@ -21,27 +23,27 @@
           <li class="nav-item">
             <a href="#inicio" class="nav-link">Início</a>
           </li>
-                <li class="nav-item">
+          <li class="nav-item">
             <a href="#sobre" class="nav-link">Sobre nós</a>
           </li>
-                <li class="nav-item">
-            <a href="#Oportunidades" class="nav-link">Oportunidades</a>
+          <li class="nav-item">
+            <a href="#oportunidades" class="nav-link">Oportunidades</a>
           </li>
-                <li class="nav-item">
+          <li class="nav-item">
             <a href="#cadastro" class="nav-link">Cadastre-se</a>
           </li>
-                <li class="nav-item">
+          <li class="nav-item">
             <a href="#atendimento" class="nav-link">Atendimento online</a>
           </li>
-                <li class="nav-item">
+          <li class="nav-item">
             <a href="#ouvidoria" class="nav-link">Ouvidoria</a>
           </li>
-                <li class="nav-item">
+          <li class="nav-item">
             <a href="#contato" class="nav-link">Contato</a>
           </li>
         </ul>
 
-          <button id="menu-open-button" class="fas fa-bars"></button>
+        <button id="menu-open-button" class="fas fa-bars"></button>
 
       </nav>
     </header>
@@ -54,10 +56,10 @@
             <h2 class="title">Bem-vindo à Safira</h2>
             <h3 class="subtitle">Conectando talentos e oportunidades</h3>
             <p class="description">Cansado de se decepcionar com processos seletivos sem futuro? Venha com a Safira e tenha a chance de mudar de carreira e de estado!</p>
-           
+
             <div class="buttons">
-            <a href="#cadastro" class="button Sign">Cadastre-se</a>
-            <a href="#sobre" class="button About">Saiba mais</a>
+              <a href="#cadastro" class="button Sign">Cadastre-se</a>
+              <a href="#sobre" class="button About">Saiba mais</a>
             </div>
           </div>
           <div class="hero-image-wrapper">
@@ -68,10 +70,10 @@
 
 
       <!--Sobre nós-->
-      <section class="about-section" id="sobre"> 
+      <section class="about-section" id="sobre">
         <div class="section-content">
           <div class="about-image-wrapper">
-            <img src="img/about.png" alt="about" class="about-image">
+            <img src="img/about.png" alt="Sobre o RH Safira" class="about-image">
           </div>
           <div class="about-details">
             <h2 class="section-title">Sobre nós</h2>
@@ -79,24 +81,24 @@
             dedicada ao recrutamento, seleção e encaminhamento de profissionais
             de Manaus para oportunidades de trabalho nas diversas unidades da
             MBRF espalhadas pelo Brasil.</p>
-            <DIV class="social-link-list">
+            <div class="social-link-list">
               <a href="https://www.instagram.com/rh_safira/" class="social-link" target="_blank" rel="noopener" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
               <a href="https://wa.me/559291719671" class="social-link" target="_blank" rel="noopener" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
-            </DIV>
+            </div>
           </div>
         </div>
       </section>
 
-      <!--Menu oportunidades-->
-      <section class="oportunidades" id="Oportunidades">
+      <!--Oportunidades-->
+      <section class="oportunidades" id="oportunidades">
         <div class="section-content">
           <h2 class="section-title">Oportunidades</h2>
-           <p class="aviso-lista" id="oportunidades-aviso" hidden></p>
+          <p class="aviso-lista" id="oportunidades-aviso" hidden></p>
           <ul class="lista-oportunidade" id="lista-oportunidade"></ul>
         </div>
       </section>
 
-            <!--Cadastre-se-->
+      <!--Cadastre-se-->
       <section class="cadastro-section" id="cadastro">
         <div class="section-content">
           <h2 class="section-title">Cadastre-se</h2>
@@ -105,48 +107,42 @@
           <form class="formulario" id="form-cadastro">
             <div class="campo">
               <label for="nome">Nome completo</label>
-              <input type="text" id="nome" placeholder="Seu nome" required>
+              <input type="text" id="nome" placeholder="Seu nome" autocomplete="name" required>
             </div>
 
             <div class="campo">
               <label for="telefone">Telefone com DDD</label>
-              <input type="tel" id="telefone" placeholder="(92) 99999-9999" required>
+              <input type="tel" id="telefone" placeholder="(92) 99999-9999" autocomplete="tel" required>
             </div>
 
             <div class="campo">
-              <label for="CPF">Informe seu CPF</label>
-              <input type="text" id="CPF" placeholder="123.456.789-00" required>
+              <label for="cpf">CPF</label>
+              <input type="text" id="cpf" placeholder="123.456.789-00" inputmode="numeric" maxlength="14" autocomplete="off" required>
+              <small class="dica-campo">Digite apenas os números.</small>
             </div>
 
             <div class="campo">
               <label for="email">E-mail</label>
-              <input type="email" id="email" placeholder="seu@email.com" required>
+              <input type="email" id="email" placeholder="seu@email.com" autocomplete="email" required>
             </div>
 
-                <div class="campo">
+            <div class="campo">
               <label for="cidade">Cidade de interesse</label>
               <select id="cidade" required>
-                <option value="">Escolha uma cidade</option>
-                <option>Toledo - PR</option>
-                <option>Nova Mutum - MT</option>
-                <option>Lucas do Rio Verde - MT</option>
-
+                <option value="">Carregando cidades...</option>
               </select>
             </div>
 
-
             <div class="campo">
               <label for="vaga">Vaga de interesse</label>
-              <select id="vaga" required>
-                <option value="">Escolha uma vaga</option>
-                <option>Auxiliar de produção</option>
-                <option>Agropecuária</option>
+              <select id="vaga" required disabled>
+                <option value="">Escolha uma cidade primeiro</option>
               </select>
             </div>
 
             <div class="aceite">
               <input type="checkbox" id="aceite" required>
-              <label for="aceite">Concordo que o RH Safira use meu nome, telefone e e-mail para entrar em contato sobre vagas de emprego. Veja a <a href="privacidade.html" target="_blank" rel="noopener">Política de Privacidade</a>.</label>
+              <label for="aceite">Concordo que o RH Safira use meu nome, telefone, CPF e e-mail para entrar em contato e conduzir o processo seletivo das vagas de emprego. Veja a <a href="privacidade.html" target="_blank" rel="noopener">Política de Privacidade</a>.</label>
             </div>
 
             <button type="submit" class="botao-enviar" id="botao-enviar">Enviar pelo WhatsApp</button>
@@ -155,7 +151,7 @@
         </div>
       </section>
 
-            <!--Atendimento online-->
+      <!--Atendimento online-->
       <section class="atendimento-section" id="atendimento">
         <div class="section-content">
           <h2 class="section-title">Atendimento online</h2>
@@ -252,7 +248,7 @@
 
     </main>
 
-        <footer class="rodape-site">
+    <footer class="rodape-site">
       <div class="section-content">
         <p>© 2026 RH Safira · Manaus, Amazonas</p>
         <p><a href="privacidade.html">Política de Privacidade</a></p>
