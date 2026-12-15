@@ -125,22 +125,6 @@
             <button type="button" class="admin-botao claro" id="botao-atualizar">Atualizar lista</button>
             <button type="button" class="admin-botao" id="botao-csv">Exportar CSV</button>
           </div>
-
-          <div class="admin-card">
-          <h2>Ouvidoria</h2>
-          <div class="admin-acoes">
-            <select id="filtro-ouvidoria">
-              <option value="">Todas as mensagens</option>
-              <option value="novo">Novas</option>
-              <option value="em_andamento">Em andamento</option>
-              <option value="resolvido">Resolvidas</option>
-            </select>
-            <button type="button" class="admin-botao claro" id="botao-atualizar-ouvidoria">Atualizar</button>
-          </div>
-          <p class="mensagem" id="contagem-ouvidoria"></p>
-          <ul class="lista-ouvidoria" id="lista-ouvidoria"></ul>
-        </div>
-
           <p class="mensagem" id="contagem-candidatos"></p>
           <div class="tabela-wrapper">
             <table class="tabela-candidatos">
@@ -158,6 +142,21 @@
               <tbody id="lista-candidatos"></tbody>
             </table>
           </div>
+        </div>
+
+        <div class="admin-card">
+          <h2>Ouvidoria</h2>
+          <div class="admin-acoes">
+            <select id="filtro-ouvidoria">
+              <option value="">Todas as mensagens</option>
+              <option value="novo">Novas</option>
+              <option value="em_andamento">Em andamento</option>
+              <option value="resolvido">Resolvidas</option>
+            </select>
+            <button type="button" class="admin-botao claro" id="botao-atualizar-ouvidoria">Atualizar</button>
+          </div>
+          <p class="mensagem" id="contagem-ouvidoria"></p>
+          <ul class="lista-ouvidoria" id="lista-ouvidoria"></ul>
         </div>
       </section>
 
