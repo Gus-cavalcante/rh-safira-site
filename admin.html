@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+    <title>Administração — RH Safira</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/admin.css">
+  </head>
+  <body class="admin-body">
+    <main class="admin-container">
+
+      <!-- Tela de login -->
+      <section id="tela-login" class="admin-card admin-login" hidden>
+        <h1>Área administrativa</h1>
+        <p>Entre com o e-mail e a senha de administrador.</p>
+        <form id="form-login">
+          <div class="campo">
+            <label for="login-email">E-mail</label>
+            <input type="email" id="login-email" autocomplete="username" required>
+          </div>
+          <div class="campo">
+            <label for="login-senha">Senha</label>
+            <input type="password" id="login-senha" autocomplete="current-password" required>
+          </div>
+          <button type="submit" class="admin-botao" id="botao-login">Entrar</button>
+          <p class="mensagem" id="mensagem-login"></p>
+        </form>
+      </section>
+
+      <!-- Painel -->
+      <section id="tela-painel" hidden>
+        <div class="admin-topo">
+          <h1>Painel do RH Safira</h1>
+          <button type="button" class="admin-botao claro" id="botao-sair">Sair</button>
+        </div>
+
+        <div class="admin-card">
+          <h2>Atendimento online</h2>
+          <form id="form-atendimento">
+            <div class="campo">
+              <label for="at-titulo">Título</label>
+              <input type="text" id="at-titulo" required>
+            </div>
+            <div class="campo">
+              <label for="at-texto">Texto de apresentação</label>
+              <textarea id="at-texto" rows="5"></textarea>
+            </div>
+            <div class="campo">
+              <label for="at-horario">Horário de atendimento</label>
+              <input type="text" id="at-horario" placeholder="Dias e horários do atendimento">
+            </div>
+            <div class="campo">
+              <label for="at-link">Link do Microsoft Teams</label>
+              <input type="url" id="at-link" placeholder="https://teams.microsoft.com/...">
+            </div>
+            <div class="campo-check">
+              <input type="checkbox" id="at-ativo">
+              <label for="at-ativo">Atendimento ativo (mostrar o botão do Teams no site)</label>
+            </div>
+            <button type="submit" class="admin-botao" id="botao-salvar">Salvar alterações</button>
+            <p class="mensagem" id="mensagem-atendimento"></p>
+          </form>
+        </div>
+
+        <div class="admin-card">
+          <h2>Oportunidades</h2>
+          <div class="admin-acoes">
+            <button type="button" class="admin-botao" id="botao-nova-cidade">Nova cidade</button>
+          </div>
+          <p class="mensagem" id="mensagem-cidades"></p>
+          <ul class="lista-admin-cidades" id="lista-admin-cidades"></ul>
+
+          <form class="form-cidade" id="form-cidade" hidden>
+            <h3 id="titulo-form-cidade">Nova cidade</h3>
+
+            <div class="campo">
+              <label for="cidade-nome">Nome da cidade</label>
+              <input type="text" id="cidade-nome" required>
+            </div>
+            <div class="campo">
+              <label for="cidade-uf">Estado (sigla)</label>
+              <input type="text" id="cidade-uf" maxlength="2" placeholder="MT" required>
+            </div>
+            <div class="campo">
+              <label for="cidade-descricao">Descrição breve</label>
+              <textarea id="cidade-descricao" rows="4"></textarea>
+            </div>
+            <div class="campo">
+              <label for="cidade-ordem">Ordem na lista (1 aparece primeiro)</label>
+              <input type="number" id="cidade-ordem" value="0">
+            </div>
+            <div class="campo">
+              <label for="cidade-foto">Foto da cidade</label>
+              <img class="previa-foto" id="previa-foto" alt="Prévia da foto" hidden>
+              <input type="file" id="cidade-foto" accept="image/png, image/jpeg, image/webp">
+            </div>
+            <div class="campo-check">
+              <input type="checkbox" id="cidade-ativa" checked>
+              <label for="cidade-ativa">Cidade ativa (aparece no site)</label>
+            </div>
+
+            <div class="admin-acoes">
+              <button type="submit" class="admin-botao" id="botao-salvar-cidade">Salvar cidade</button>
+              <button type="button" class="admin-botao claro" id="botao-cancelar-cidade">Fechar</button>
+            </div>
+            <p class="mensagem" id="mensagem-form-cidade"></p>
+          </form>
+
+          <div class="bloco-vagas" id="bloco-vagas" hidden>
+            <h3>Vagas desta cidade</h3>
+            <ul class="lista-admin-vagas" id="lista-admin-vagas"></ul>
+            <div class="nova-vaga">
+              <input type="text" id="nova-vaga-titulo" placeholder="Nome da vaga">
+              <button type="button" class="admin-botao" id="botao-adicionar-vaga">Adicionar vaga</button>
+            </div>
+            <p class="mensagem" id="mensagem-vagas"></p>
+          </div>
+        </div>
+        
+        <div class="admin-card">
+          <h2>Candidatos</h2>
+          <div class="admin-acoes">
+            <button type="button" class="admin-botao claro" id="botao-atualizar">Atualizar lista</button>
+            <button type="button" class="admin-botao" id="botao-csv">Exportar CSV</button>
+          </div>
+
+          <div class="admin-card">
+          <h2>Ouvidoria</h2>
+          <div class="admin-acoes">
+            <select id="filtro-ouvidoria">
+              <option value="">Todas as mensagens</option>
+              <option value="novo">Novas</option>
+              <option value="em_andamento">Em andamento</option>
+              <option value="resolvido">Resolvidas</option>
+            </select>
+            <button type="button" class="admin-botao claro" id="botao-atualizar-ouvidoria">Atualizar</button>
+          </div>
+          <p class="mensagem" id="contagem-ouvidoria"></p>
+          <ul class="lista-ouvidoria" id="lista-ouvidoria"></ul>
+        </div>
+
+          <p class="mensagem" id="contagem-candidatos"></p>
+          <div class="tabela-wrapper">
+            <table class="tabela-candidatos">
+              <thead>
+                <tr>
+                  <th>Data</th>
+                  <th>Nome</th>
+                  <th>Telefone</th>
+                  <th>E-mail</th>
+                  <th>Vaga</th>
+                  <th>Aceite</th>
+                  <th></th>
+                </tr>
+              </thead>
+              <tbody id="lista-candidatos"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/admin.js"></script>
+  </body>
+</html>

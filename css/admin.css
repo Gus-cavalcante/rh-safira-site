@@ -1,0 +1,342 @@
+[hidden]{
+  display: none !important;
+}
+
+.admin-body{
+  min-height: 100vh;
+  color: var(--primary-color);
+  background: var(--creme);
+}
+
+.admin-container{
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 40px 20px 80px;
+}
+
+.admin-topo{
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.admin-topo h1,
+.admin-login h1{
+  font-size: var(--font-size-xl);
+}
+
+.admin-card{
+  margin-bottom: 24px;
+  padding: clamp(20px, 5vw, 32px);
+  background: var(--white);
+  border-radius: var(--border-radius-s);
+  box-shadow: 0 6px 24px rgba(16, 27, 80, 0.12);
+}
+
+.admin-card h2{
+  margin-bottom: 16px;
+  font-size: var(--font-size-l);
+}
+
+.admin-login{
+  max-width: 440px;
+  margin: 60px auto 0;
+}
+
+.admin-login p{
+  margin: 8px 0 20px;
+}
+
+.admin-card .campo{
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 18px;
+}
+
+.admin-card label{
+  font-weight: var(--font-weight-semi-bold);
+}
+
+.admin-card :where(input[type="text"], input[type="email"], input[type="password"], input[type="url"], textarea){
+  padding: 12px 14px;
+  font-family: inherit;
+  font-size: var(--font-size-n);
+  border: 1px solid #cfd5e8;
+  border-radius: var(--border-radius-s);
+}
+
+.admin-card :where(input, textarea):focus{
+  outline: 3px solid rgba(29, 104, 156, 0.25);
+  border-color: var(--azul-claro);
+}
+
+.admin-card textarea{
+  resize: vertical;
+}
+
+.campo-check{
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 24px;
+}
+
+.campo-check input{
+  width: 18px;
+  height: 18px;
+}
+
+.admin-botao{
+  padding: 12px 26px;
+  color: var(--creme);
+  font-size: var(--font-size-n);
+  font-weight: var(--font-weight-medium);
+  border-radius: var(--border-radius-m);
+  background: var(--primary-color);
+  transition: 0.3s ease;
+}
+
+.admin-botao:hover{
+  background: var(--azul-claro);
+}
+
+.admin-botao.claro{
+  color: var(--primary-color);
+  border: 2px solid var(--primary-color);
+  background: transparent;
+}
+
+.admin-botao.claro:hover{
+  color: var(--creme);
+  background: var(--primary-color);
+}
+
+.admin-botao:disabled{
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.mensagem{
+  min-height: 24px;
+  margin-top: 14px;
+  font-weight: var(--font-weight-semi-bold);
+}
+
+.mensagem.erro{
+  color: #b42318;
+}
+
+.admin-acoes{
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.tabela-wrapper{
+  margin-top: 8px;
+  overflow-x: auto;
+}
+
+.tabela-candidatos{
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--font-size-s);
+}
+
+.tabela-candidatos th,
+.tabela-candidatos td{
+  padding: 10px 12px;
+  text-align: left;
+  white-space: nowrap;
+  border-bottom: 1px solid #e3e8f4;
+}
+
+.tabela-candidatos th{
+  background: var(--creme);
+}
+
+.botao-apagar{
+  padding: 6px 12px;
+  color: #b42318;
+  font-weight: var(--font-weight-semi-bold);
+  border: 1px solid #b42318;
+  border-radius: var(--border-radius-m);
+}
+
+.botao-apagar:hover{
+  color: var(--white);
+  background: #b42318;
+}
+
+.admin-card :where(input[type="number"], input[type="file"]){
+  padding: 10px 14px;
+  font-family: inherit;
+  font-size: var(--font-size-n);
+  border: 1px solid #cfd5e8;
+  border-radius: var(--border-radius-s);
+}
+
+.lista-admin-cidades,
+.lista-admin-vagas{
+  display: grid;
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.item-cidade{
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px;
+  border: 1px solid #e3e8f4;
+  border-radius: var(--border-radius-s);
+}
+
+.item-cidade img,
+.item-cidade .sem-foto{
+  width: 72px;
+  height: 54px;
+  flex-shrink: 0;
+  object-fit: cover;
+  border-radius: 6px;
+  background: var(--creme);
+}
+
+.item-cidade .dados{
+  flex: 1;
+  min-width: 0;
+}
+
+.item-cidade .dados strong{
+  display: block;
+}
+
+.item-cidade .dados small{
+  color: var(--light-grey);
+}
+
+.botao-mini{
+  padding: 6px 14px;
+  color: var(--primary-color);
+  font-size: var(--font-size-s);
+  font-weight: var(--font-weight-semi-bold);
+  border: 1px solid var(--primary-color);
+  border-radius: var(--border-radius-m);
+}
+
+.botao-mini:hover{
+  color: var(--creme);
+  background: var(--primary-color);
+}
+
+.botao-mini.perigo{
+  color: #b42318;
+  border-color: #b42318;
+}
+
+.botao-mini.perigo:hover{
+  color: var(--white);
+  background: #b42318;
+}
+
+.form-cidade,
+.bloco-vagas{
+  margin-top: 24px;
+  padding-top: 24px;
+  border-top: 2px solid var(--creme);
+}
+
+.form-cidade h3,
+.bloco-vagas h3{
+  margin-bottom: 16px;
+  font-size: var(--font-size-m);
+}
+
+.previa-foto{
+  width: 100%;
+  max-width: 260px;
+  border-radius: var(--border-radius-s);
+}
+
+.item-vaga{
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 12px;
+  border: 1px solid #e3e8f4;
+  border-radius: var(--border-radius-s);
+}
+
+.item-vaga span{
+  flex: 1;
+}
+
+.nova-vaga{
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.nova-vaga input{
+  flex: 1;
+  min-width: 200px;
+  padding: 12px 14px;
+  font-family: inherit;
+  border: 1px solid #cfd5e8;
+  border-radius: var(--border-radius-s);
+}
+
+.admin-card select{
+  padding: 10px 14px;
+  font-family: inherit;
+  font-size: var(--font-size-n);
+  background: var(--white);
+  border: 1px solid #cfd5e8;
+  border-radius: var(--border-radius-s);
+}
+
+.lista-ouvidoria{
+  display: grid;
+  gap: 14px;
+  margin-top: 16px;
+}
+
+.item-ouvidoria{
+  padding: 16px;
+  border: 1px solid #e3e8f4;
+  border-radius: var(--border-radius-s);
+}
+
+.item-ouvidoria.novo{
+  border-left: 5px solid var(--azul-claro);
+}
+
+.topo-ouvidoria{
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+
+.topo-ouvidoria small{
+  margin-left: 8px;
+  color: var(--light-grey);
+}
+
+.autor-ouvidoria{
+  margin-bottom: 8px;
+  color: var(--light-grey);
+  font-size: var(--font-size-s);
+}
+
+.texto-ouvidoria{
+  margin-bottom: 12px;
+  line-height: 1.6;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
