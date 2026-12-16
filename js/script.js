@@ -31,9 +31,11 @@ const supabaseClient = window.supabase.createClient(
 const formCadastro = document.querySelector("#form-cadastro");
 const mensagemForm = document.querySelector("#mensagem-form");
 const botaoEnviar = document.querySelector("#botao-enviar");
+const linkWhatsappCadastro = document.querySelector("#link-whatsapp-cadastro");
 const campoCpf = document.querySelector("#cpf");
 const seletorCidade = document.querySelector("#cidade");
 const seletorVaga = document.querySelector("#vaga");
+
 
 let cidadesDisponiveis = [];
 
@@ -101,50 +103,148 @@ function preencherVagas() {
 
 seletorCidade.addEventListener("change", preencherVagas);
 
+
+// Esconde o link anterior quando o candidato altera os dados
+function ocultarLinkWhatsapp() {
+  linkWhatsappCadastro.hidden = true;
+  linkWhatsappCadastro.removeAttribute("href");
+}
+
+formCadastro.addEventListener("input", ocultarLinkWhatsapp);
+formCadastro.addEventListener("change", ocultarLinkWhatsapp);
+
+// ---- Cadastro de candidatos ----
+
 formCadastro.addEventListener("submit", async (evento) => {
   evento.preventDefault();
 
-  const nome = document.querySelector("#nome").value.trim();
-  const telefone = document.querySelector("#telefone").value.trim();
-  const cpf = apenasDigitos(campoCpf.value);
-  const email = document.querySelector("#email").value.trim();
-  const cidade = seletorCidade.selectedOptions[0].textContent;
-  const vaga = seletorVaga.value;
-
-  if (!cpfValido(cpf)) {
-    mensagemForm.textContent = "CPF inválido. Confira os números e tente de novo.";
-    campoCpf.focus();
+  // Confere os campos obrigatórios
+  if (!formCadastro.reportValidity()) {
     return;
   }
 
-  mensagemForm.textContent = "";
-  botaoEnviar.disabled = true;
-  botaoEnviar.textContent = "Enviando...";
+  ocultarLinkWhatsapp();
 
-  try {
-    const resultado = await supabaseClient
-      .from("candidatos")
-      .insert({ nome, telefone, email, cpf, cidade, vaga, aceitou: true });
-    if (resultado.error) {
-      console.error("Erro ao salvar:", resultado.error);
-    }
-  } catch (erro) {
-    console.error("Erro de conexão:", erro);
+  // Coleta os dados
+  const nome = document.querySelector("#nome").value.trim();
+
+  const telefone = document.querySelector("#telefone").value.trim();
+
+  const cpf = apenasDigitos(campoCpf.value);
+
+  const email = document.querySelector("#email").value.trim();
+
+  // Confere se a cidade realmente foi carregada
+  const cidadeSelecionada = cidadesDisponiveis.find(
+    (cidade) => String(cidade.id) === seletorCidade.value
+  );
+
+  // Confere se a vaga pertence à cidade escolhida
+  const vagaSelecionada = cidadeSelecionada?.vagas.find(
+    (vaga) => vaga.titulo === seletorVaga.value
+  );
+
+  if (!cidadeSelecionada || !vagaSelecionada) {
+    mensagemForm.textContent =
+      "Selecione novamente a cidade e a vaga desejada.";
+
+    return;
   }
 
-  // O CPF não vai na mensagem do WhatsApp, só fica guardado no cadastro
-  const mensagem = "Olá, meu nome é " + nome + ".\n" +
-    "Telefone: " + telefone + "\n" +
-    "E-mail: " + email + "\n" +
-    "Tenho interesse na vaga de " + vaga + " em " + cidade + ".";
+  if (!cpfValido(cpf)) {
+    mensagemForm.textContent =
+      "CPF inválido. Confira os números e tente novamente.";
 
-  mensagemForm.textContent = "Cadastro enviado! Falta só tocar em enviar no WhatsApp.";
-  window.location.href = "https://wa.me/" + WHATSAPP_NUMERO + "?text=" + encodeURIComponent(mensagem);
+    campoCpf.focus();
 
-  setTimeout(() => {
+    return;
+  }
+
+  const cidade =
+    cidadeSelecionada.nome + " (" + cidadeSelecionada.uf + ")";
+
+  const vaga = vagaSelecionada.titulo;
+
+  // Bloqueia novos cliques durante a gravação
+  botaoEnviar.disabled = true;
+
+  botaoEnviar.textContent = "Registrando...";
+
+  mensagemForm.textContent =
+    "Estamos registrando seu pré-cadastro...";
+
+  try {
+
+    // Registra os dados no Supabase
+    const { error } = await supabaseClient
+      .from("candidatos")
+      .insert({
+        nome,
+        telefone,
+        email,
+        cpf,
+        cidade,
+        vaga,
+        aceitou: true
+      });
+
+    // Se houver erro, interrompe o processo
+    if (error) {
+      throw error;
+    }
+
+    // Prepara a mensagem para o WhatsApp
+    // O CPF não é incluído
+    const mensagemWhatsApp = [
+      "Olá, meu nome é " + nome + ".",
+      "Telefone: " + telefone,
+      "E-mail: " + email,
+      "Tenho interesse na vaga de " + vaga + " em " + cidade + "."
+    ].join("\n");
+
+    const enderecoWhatsApp =
+      "https://wa.me/" +
+      WHATSAPP_NUMERO +
+      "?text=" +
+      encodeURIComponent(mensagemWhatsApp);
+
+    // Libera o botão do WhatsApp somente após o sucesso
+    linkWhatsappCadastro.href = enderecoWhatsApp;
+
+    linkWhatsappCadastro.hidden = false;
+
+    mensagemForm.textContent =
+      "Pré-cadastro registrado! Para concluir o contato, " +
+      "toque no botão abaixo, confira a mensagem no WhatsApp " +
+      "e pressione Enviar.";
+
+    // Limpa os campos após o registro confirmado
+    formCadastro.reset();
+
+    preencherVagas();
+
+    botaoEnviar.textContent = "Registrar outro pré-cadastro";
+
+  } catch (erro) {
+
+    // Registra somente informações técnicas, sem imprimir os dados pessoais
+    console.error(
+      "Falha ao registrar pré-cadastro:",
+      erro?.code || erro?.message || "Erro desconhecido"
+    );
+
+    mensagemForm.textContent =
+      "Não foi possível confirmar o registro. " +
+      "Confira com o RH se o cadastro já foi registrado antes de tentar novamente.";
+
+    botaoEnviar.textContent = "Tentar novamente";
+
+  } finally {
+
+    // Libera o botão novamente
     botaoEnviar.disabled = false;
-    botaoEnviar.textContent = "Enviar pelo WhatsApp";
-  }, 2000);
+
+  }
 });
 
 // ---- Atendimento online ----
