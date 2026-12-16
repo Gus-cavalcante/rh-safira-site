@@ -1,5 +1,8 @@
 # RH Safira — Plataforma institucional de recrutamento
 
+<img width="1024" height="1024" alt="image" src="https://github.com/user-attachments/assets/f91fbda2-ce24-4f86-84aa-ded031f352bc" />
+
+
 Site institucional desenvolvido para apresentar o RH Safira, divulgar oportunidades e facilitar o contato de candidatos com a equipe de recrutamento.
 
 **Site publicado:** https://rhsafira-manaus.netlify.app/  
