@@ -672,6 +672,31 @@ a.contato-card:hover{
   background: var(--primary-color);
 }
 
+/* Botão para continuar o atendimento pelo WhatsApp */
+
+.formulario .botao-whatsapp {
+  display: block;
+  width: 100%;
+  margin-top: 12px;
+  padding: 14px 26px;
+
+  color: white;
+  font-size: var(--font-size-m);
+  font-weight: var(--font-weight-medium);
+
+  text-align: center;
+  text-decoration: none;
+
+  border-radius: var(--border-radius-m);
+  background: #168a4b;
+
+  transition: 0.3s ease;
+}
+
+.formulario .botao-whatsapp:hover {
+  background: #116b3a;
+}
+
 /*Mídia responsiva para max width 900px*/
 @media screen and (max-width: 900px) {
 
@@ -767,3 +792,4 @@ a.contato-card:hover{
     aspect-ratio: 1;
   }
 }
+
