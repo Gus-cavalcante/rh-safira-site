@@ -5,7 +5,7 @@
 
 Site institucional desenvolvido para apresentar o RH Safira, divulgar oportunidades e facilitar o contato de candidatos com a equipe de recrutamento.
 
-**Site publicado:** https://rhsafira-manaus.netlify.app/  
+**Site publicado:** https://rh-safira-manaus.netlify.app/
 **Repositório:** https://github.com/Gus-cavalcante/rh-safira-site  
 **Estudo de caso:** [docs/ESTUDO-DE-CASO.md](docs/ESTUDO-DE-CASO.md)
 
